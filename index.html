@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOVE · Guía</title>
+<meta name="description" content="MOVE — Tu cuerpo. Tu ritmo. Guía de entrenamiento en casa, sin equipamiento, para principiantes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calmado, cercano y neutral; como un buen fisioterapeuta.
+   IDEA: la ficha de ejercicio impresa — inicio, final, cómo, errores.
+   PICTURE: figuras neutras dibujadas con un motor SVG propio (posiciones inicial y final, flecha de movimiento).
+   COLOUR and TYPE: paleta del brief (verde oscuro, verde claro, marfil verdoso) + un acento cálido solo para flechas; Manrope con respaldo del sistema.
+   LAYOUT: una columna mobile first, botones grandes, pocos elementos por pantalla. */
+
+/* ===== 1. Tokens de diseño ===== */
+:root{
+  --bg:#F2F4ED;--surface:#FFFFFF;--ink:#16251D;--muted:#4C5C53;
+  --brand:#20392E;--on-brand:#FFFFFF;--accent:#C6E3AE;--on-accent:#20392E;--soft:#E6EFDD;
+  --line:#D8DECF;--fig:#20392E;--fig2:#9AB5A3;--arrow:#C2621A;--wall:#E2E7DA;
+  --warn-bg:#FBEDE2;--warn:#7A3410;--focus:#1F6FB2;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#0E1B15;--surface:#15271E;--ink:#E6EEE5;--muted:#A6B6AC;
+  --brand:#C6E3AE;--on-brand:#11221A;--accent:#2C4A3A;--on-accent:#E6EEE5;--soft:#1B3127;
+  --line:#2A3E33;--fig:#DCEBD2;--fig2:#5E7C6A;--arrow:#F0A55E;--wall:#22362B;
+  --warn-bg:#3A2418;--warn:#FFC7A1;--focus:#8EC5FF;color-scheme:dark}}
+:root[data-theme=dark]{
+  --bg:#0E1B15;--surface:#15271E;--ink:#E6EEE5;--muted:#A6B6AC;
+  --brand:#C6E3AE;--on-brand:#11221A;--accent:#2C4A3A;--on-accent:#E6EEE5;--soft:#1B3127;
+  --line:#2A3E33;--fig:#DCEBD2;--fig2:#5E7C6A;--arrow:#F0A55E;--wall:#22362B;
+  --warn-bg:#3A2418;--warn:#FFC7A1;--focus:#8EC5FF;color-scheme:dark}
+
+/* ===== 2. Base ===== */
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:8px}
+.wrap{max-width:660px;margin:0 auto;padding:0 18px 110px}
+h1{font-size:clamp(28px,7.2vw,40px);line-height:1.08;margin:18px 0 8px;font-weight:800;text-wrap:balance;outline:none}
+h1:focus,h1:focus-visible{outline:none}
+h2{font-size:20px;line-height:1.25;margin:30px 0 12px;font-weight:800}
+h3{font-size:17px;margin:0 0 4px;font-weight:700}
+p{margin:0 0 12px}
+ul,ol{margin:0;padding-left:22px}
+li{margin:0 0 6px}
+.muted{color:var(--muted)}
+.small{font-size:15px;color:var(--muted)}
+.lead{font-size:19px;color:var(--muted)}
+
+/* ===== 3. Barra superior ===== */
+.bar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar-in{max-width:660px;margin:0 auto;height:58px;display:flex;align-items:center;gap:6px;padding:0 8px}
+.brand{font-weight:800;font-size:19px;text-decoration:none;padding:8px 10px;letter-spacing:.02em}
+.spacer{flex:1}
+.iconbtn{min-width:46px;height:46px;border-radius:14px;border:0;background:transparent;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;padding:0 10px}
+.iconbtn:hover{background:var(--soft)}
+.iconbtn svg{width:24px;height:24px}
+.tbadge{font-variant-numeric:tabular-nums;font-size:16px}
+
+/* ===== 4. Componentes ===== */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 22px;border-radius:16px;background:var(--brand);color:var(--on-brand);font:inherit;font-weight:800;font-size:17px;text-decoration:none;border:0;width:100%;cursor:pointer;text-align:center}
+.btn.sec{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+.btn.small-btn{min-height:46px;font-size:16px;width:auto;padding:0 16px}
+.btns{display:grid;gap:10px;margin:18px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:0 0 12px}
+.note{background:var(--soft);border-radius:16px;padding:14px 16px;margin:0 0 12px}
+.note strong{display:block;margin-bottom:2px}
+.warn{background:var(--warn-bg);color:var(--warn);border-radius:16px;padding:14px 16px;margin:0 0 12px}
+.warn ul{margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{padding:6px 12px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:15px;white-space:nowrap}
+.chip.line{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.list li{margin:0}
+.item{display:grid;grid-template-columns:72px minmax(0,1fr) 20px;gap:12px;align-items:center;padding:8px 12px 8px 8px;border-radius:16px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:inherit;min-height:72px}
+.item:hover{border-color:var(--brand)}
+.thumb{width:72px;height:62px;border-radius:12px;background:var(--soft);display:block}
+.thumb svg{width:100%;height:100%;display:block}
+.item b{display:block;font-size:16px;line-height:1.3}
+.item span{font-size:15px;color:var(--muted)}
+.chev{width:20px;height:20px;color:var(--muted)}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:28px 0 10px}
+.sec-head h2{margin:0}
+.sec-head span{font-size:15px;color:var(--muted);white-space:nowrap}
+
+/* Inicio */
+.hero{display:grid;gap:8px;padding-top:8px}
+.hero-pic{max-width:360px;width:100%;margin:0 auto}
+.hero-pic svg{width:100%;height:auto;display:block}
+.brandmark{font-weight:800;font-size:15px;color:var(--muted);margin:16px 0 0}
+.facts{list-style:none;padding:0;margin:8px 0 18px;display:grid;gap:8px}
+.facts li{display:flex;gap:10px;align-items:flex-start;margin:0}
+.facts svg{flex:none;width:22px;height:22px;color:var(--brand);margin-top:2px}
+
+/* Perfiles */
+.pcard{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;padding:14px;border-radius:20px;background:var(--surface);border:1.5px solid var(--line);text-decoration:none;color:inherit;margin-bottom:12px}
+.pcard:hover{border-color:var(--brand)}
+.pcard .thumb{width:96px;height:84px}
+.pcard b{font-size:19px;display:block}
+.pcard span{color:var(--muted);font-size:15px;display:block}
+
+/* Semana */
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:12px 0 6px}
+.day{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 2px;text-align:center;font-size:13px;color:var(--muted);text-decoration:none;display:block}
+.day b{display:block;font-size:15px;color:var(--ink)}
+.day.on{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.day.on b{color:var(--on-brand)}
+.day.opt{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.day.opt b{color:var(--on-accent)}
+.scard{display:block;text-decoration:none;color:inherit;background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:10px}
+.scard:hover{border-color:var(--brand)}
+.scard .top{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--muted)}
+.scard b{display:block;font-size:18px;margin:2px 0}
+
+/* Ejercicio */
+.frames{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 6px}
+.frames.one{grid-template-columns:minmax(0,340px)}
+.frame{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:6px 6px 8px}
+.frame svg{width:100%;height:auto;display:block}
+.frame figcaption{text-align:center;font-weight:700;font-size:14px}
+.anim{margin:14px 0 6px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:8px 12px 12px}
+.anim svg{width:100%;max-width:460px;height:auto;display:block;margin:0 auto}
+.anim figcaption{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:4px}
+.phase{font-weight:800;font-size:16px;min-width:9em}
+.actl{display:flex;gap:8px}
+.btn.sec[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.keys{font-size:15px;font-weight:700;color:var(--muted);margin:16px 0 0}
+.view{font-size:13px;color:var(--muted);text-align:center;margin:0 0 4px}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:40px;min-height:30px;margin-bottom:10px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:50%;background:var(--brand);color:var(--on-brand);font-weight:800;font-size:14px;display:grid;place-items:center}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:15px;margin:10px 0 0}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;font-weight:600}
+.pager{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--bg);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.pager-in{max-width:660px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pager .btn{min-height:52px;font-size:16px}
+.pos{font-size:14px;color:var(--muted);margin:14px 0 0}
+.pos a{font-weight:700}
+
+/* Tablas */
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--surface);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;background:var(--soft)}
+tr:last-child td{border-bottom:0}
+
+/* ===== 5. Ilustraciones (motor de figuras) ===== */
+.fig path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.fig .near{stroke:var(--fig)}
+.fig .far{stroke:var(--fig2)}
+.fig .arm{stroke-width:9}
+.fig .leg{stroke-width:11}
+.fig .foot{stroke-width:7}
+.fig .torso{stroke-width:18}
+.fig .neck{stroke-width:8}
+.fig .torsof{fill:var(--fig);stroke:var(--fig);stroke-width:10}
+.fig .head{fill:var(--fig)}
+.fig .ghost{opacity:.17}
+.fig .ar{stroke:var(--arrow);stroke-width:2.6;stroke-dasharray:5 4}
+.fig .arh{fill:var(--arrow)}
+.fig .ground{stroke:var(--line);stroke-width:2}
+.fig .wall{fill:var(--wall)}
+.fig .wall.dash{fill:none;stroke:var(--fig2);stroke-width:2;stroke-dasharray:6 5}
+.fig .mat{fill:var(--accent)}
+.fig .chair{stroke:var(--fig2);stroke-width:5;fill:none;stroke-linecap:round}
+.fig .halo{fill:var(--accent)}
+
+/* ===== 6. Temporizador ===== */
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(10,20,15,.45);display:flex;align-items:flex-end}
+.sheet[hidden]{display:none}
+.sheet-in{width:100%;max-width:560px;margin:0 auto;background:var(--surface);border-radius:24px 24px 0 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom))}
+.sheet-top{display:flex;align-items:center;justify-content:space-between}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:14px;padding:4px;margin:10px 0}
+.seg button{min-height:44px;border:0;border-radius:11px;background:transparent;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.tdisp{font-size:clamp(64px,20vw,88px);font-weight:800;text-align:center;font-variant-numeric:tabular-nums;line-height:1.1;margin:6px 0}
+.tdisp.done{color:var(--arrow)}
+.tlabel{text-align:center;color:var(--muted);min-height:24px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 14px}
+.presets button{min-width:58px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.presets button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.tctl{display:grid;grid-template-columns:1fr 2fr;gap:10px}
+
+@media (min-width:700px){.frames{gap:14px}.wrap{padding-bottom:120px}}
+@media (prefers-reduced-motion:no-preference){main{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a id="back" class="iconbtn" href="#inicio" aria-label="Volver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
+  <a class="brand" href="#inicio">MOVE</a>
+  <span class="spacer"></span>
+  <a class="iconbtn" href="#guia" aria-label="Cómo funciona"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></a>
+  <button id="openTimer" class="iconbtn" type="button" aria-label="Abrir temporizador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg><span id="tBadge" class="tbadge"></span></button>
+</div></header>
+
+<main id="app" class="wrap"></main>
+<div id="pager"></div>
+
+<!-- Temporizador (hoja inferior) -->
+<div id="sheet" class="sheet" hidden>
+  <div class="sheet-in" role="dialog" aria-modal="true" aria-labelledby="tTitle">
+    <div class="sheet-top"><h2 id="tTitle" style="margin:0">Temporizador</h2>
+      <button id="tClose" class="iconbtn" type="button" aria-label="Cerrar temporizador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="seg" role="group" aria-label="Modo">
+      <button type="button" data-mode="down" aria-pressed="true">Cuenta atrás</button>
+      <button type="button" data-mode="up" aria-pressed="false">Cronómetro</button>
+    </div>
+    <p id="tLabel" class="tlabel"></p>
+    <div id="tDisp" class="tdisp" role="timer" aria-live="off">00:30</div>
+    <div id="tPresets" class="presets" role="group" aria-label="Duración"></div>
+    <div class="tctl"><button id="tReset" class="btn sec" type="button">Reiniciar</button><button id="tGo" class="btn" type="button">Iniciar</button></div>
+    <p id="tSr" class="small" aria-live="polite" style="text-align:center;margin:10px 0 0"></p>
+  </div>
+</div>
+
+<script>
+{
+/* =========================================================================
+   MOVE — Guía de entrenamiento (MVP)
+   Archivo único: datos (biblioteca + rutinas), motor de ilustraciones,
+   pantallas y temporizador. Sin backend, sin registro, sin datos personales.
+   ========================================================================= */
+
+/* ---------- 1. MOTOR DE ILUSTRACIONES ------------------------------------
+   Cada postura se describe con:
+   h: posición de la cadera [x,y] · t: ángulo del tronco (cadera→hombro)
+   n: ángulo del cuello (opcional) · c: curvatura de la espalda (opcional)
+   A: [brazo cercano, brazo lejano] · L: [pierna cercana, pierna lejana]
+   Cada extremidad: ángulos absolutos [segmento1, segmento2, (pie)] o
+   un objetivo {to:[x,y], s:±1 (lado del codo/rodilla), f: ángulo del pie}.
+   Ángulos en grados: 0 = derecha, 90 = abajo, -90 = arriba.
+   v:'f' = vista frontal o cenital (hombros y cadera con ancho).
+   Suelo en y=170. Las longitudes son fijas para mantener proporciones. */
+const SEG={to:50,ne:15,ua:27,fa:24,th:42,sh:41,ft:13};
+const R=Math.PI/180;
+const D=a=>[Math.cos(a*R),Math.sin(a*R)];
+const add=(p,l,a)=>{const d=D(a);return[p[0]+l*d[0],p[1]+l*d[1]]};
+const ang=(p,q)=>Math.atan2(q[1]-p[1],q[0]-p[0])/R;
+function ik(r,t,a,b,s){ // cinemática inversa de dos segmentos
+  let d=Math.hypot(t[0]-r[0],t[1]-r[1]);
+  d=Math.min(Math.max(d,Math.abs(a-b)+.5),a+b-.01);
+  const off=Math.acos((a*a+d*d-b*b)/(2*a*d))/R;
+  const j=add(r,a,ang(r,t)+s*off);
+  return[j,add(j,b,ang(j,t))];
+}
+function geo(P){
+  const t=P.t,fr=P.v==='f',sh=add(P.h,SEG.to,t),hd=add(sh,SEG.ne,P.n??t);
+  const pp=D(t+90),sw=fr?(P.sw??13):0,hw=fr?(P.hw??7):0;
+  const arms=[0,1].map(i=>{const g=i?-1:1,r=[sh[0]+pp[0]*sw*g,sh[1]+pp[1]*sw*g],s=P.A[i];let e,w;
+    if(Array.isArray(s)){e=add(r,SEG.ua,s[0]);w=add(e,SEG.fa,s[1])}else{[e,w]=ik(r,s.to,SEG.ua,SEG.fa,s.s??1)}
+    return{r,e,w}});
+  const legs=[0,1].map(i=>{const g=i?-1:1,r=[P.h[0]+pp[0]*hw*g,P.h[1]+pp[1]*hw*g],s=P.L[i];let k,a,fa;
+    if(Array.isArray(s)){k=add(r,SEG.th,s[0]);a=add(k,SEG.sh,s[1]);fa=s[2]??0}else{[k,a]=ik(r,s.to,SEG.th,SEG.sh,s.s??-1);fa=s.f??0}
+    return{r,k,a,toe:add(a,SEG.ft*(fr?.55:1),fa)}});
+  const c=P.c||0,m=[(P.h[0]+sh[0])/2,(P.h[1]+sh[1])/2],cd=D(t-90),ctrl=[m[0]+cd[0]*c,m[1]+cd[1]*c];
+  const mid=[.25*P.h[0]+.5*ctrl[0]+.25*sh[0],.25*P.h[1]+.5*ctrl[1]+.25*sh[1]];
+  return{h:P.h,sh,hd,arms,legs,fr,ctrl,mid};
+}
+const f1=n=>Math.round(n*10)/10;
+const pt=p=>f1(p[0])+' '+f1(p[1]);
+const pl=a=>'M'+a.map(pt).join(' L');
+function J(g,n){return{w1:g.arms[0].w,w2:g.arms[1].w,e1:g.arms[0].e,a1:g.legs[0].a,a2:g.legs[1].a,k1:g.legs[0].k,k2:g.legs[1].k,hip:g.h,sh:g.sh,hd:g.hd,mid:g.mid}[n]}
+function drawFig(g){
+  const A=g.arms,L=g.legs,c1=g.fr?'near':'far';
+  const arm=(a,c)=>`<path class="${c} arm" d="${pl([a.r,a.e,a.w])}"/>`;
+  const leg=(l,c)=>`<path class="${c} leg" d="${pl([l.r,l.k,l.a])}"/><path class="${c} foot" d="${pl([l.a,l.toe])}"/>`;
+  const torso=g.fr?`<path class="torsof" d="${pl([A[0].r,A[1].r,L[1].r,L[0].r])} Z"/>`
+    :`<path class="near torso" d="M${pt(g.h)} Q${pt(g.ctrl)} ${pt(g.sh)}"/>`;
+  return arm(A[1],c1)+leg(L[1],c1)+torso+`<path class="near neck" d="${pl([g.sh,g.hd])}"/><circle class="head" cx="${f1(g.hd[0])}" cy="${f1(g.hd[1])}" r="11"/>`+leg(L[0],'near')+arm(A[0],'near');
+}
+function head(q,a){const u=D(a),p=[-u[1],u[0]];return`<path class="arh" d="M${pt(q)} L${pt([q[0]-9*u[0]+5*p[0],q[1]-9*u[1]+5*p[1]])} L${pt([q[0]-9*u[0]-5*p[0],q[1]-9*u[1]-5*p[1]])} Z" style="stroke:none"/>`}
+function curve(p,q,ref,flip){
+  const d=Math.hypot(q[0]-p[0],q[1]-p[1]);if(d<6)return'';
+  const m=[(p[0]+q[0])/2,(p[1]+q[1])/2],n=[-(q[1]-p[1])/d,(q[0]-p[0])/d],b=Math.min(.32*d,28);
+  const c1=[m[0]+n[0]*b,m[1]+n[1]*b],c2=[m[0]-n[0]*b,m[1]-n[1]*b];
+  let far=Math.hypot(c1[0]-ref[0],c1[1]-ref[1])>Math.hypot(c2[0]-ref[0],c2[1]-ref[1]);if(flip)far=!far;const c=far?c1:c2;
+  return`<path class="ar" d="M${pt(p)} Q${pt(c)} ${pt(q)}"/>`+head(q,ang(c,q));
+}
+function loop(c,rx,ry){
+  const pts=[];for(let k=0;k<=24;k++){const a=(-50+k*12.5)*R;pts.push([c[0]+rx*Math.cos(a),c[1]+ry*Math.sin(a)])}
+  return`<path class="ar" d="${pl(pts)}"/>`+head(pts[24],ang(pts[23],pts[24]));
+}
+function props(p={}){
+  let s='';
+  if(p.top)s+=`<rect class="mat" x="${p.top[0]}" y="${p.top[1]}" width="${p.top[2]}" height="${p.top[3]}" rx="14"/>`;
+  else s+=`<line class="ground" x1="0" y1="170" x2="240" y2="170"/>`;
+  if(p.mat)s+=`<rect class="mat" x="${p.mat[0]}" y="164.5" width="${p.mat[1]-p.mat[0]}" height="5.5" rx="2.75"/>`;
+  if(p.wall)s+=`<rect class="wall${p.dash?' dash':''}" x="${p.wall}" y="-26" width="14" height="196"/>`;
+  if(p.wallL)s+=`<rect class="wall" x="${p.wallL-14}" y="-26" width="14" height="196"/>`;
+  if(p.chair){const[x,y]=p.chair;s+=`<path class="chair" d="M${x} ${y-48} L${x} 170 M${x} ${y} L${x+46} ${y} L${x+46} 170"/>`}
+  return s;
+}
+const VB='0 -26 240 206';
+function frameSvg(ex,i,label){
+  const f=ex.fig,g0=geo(f.poses[0]),g=geo(f.poses[i]);
+  let s=props(f.p);
+  if(i>0)s+=`<g class="ghost">${drawFig(g0)}</g>`;
+  s+=drawFig(g);
+  if(i>0&&f.ar!==false){
+    let list=f.ar;
+    if(!list){let best='hip',bd=0;for(const n of['w1','w2','a1','a2','k1','k2','hip','sh','hd']){const a=J(g0,n),b=J(g,n),d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(d>bd){bd=d;best=n}}list=[best]}
+    for(const a of list){if(typeof a==='string'){const fl=a[0]==='!',n=fl?a.slice(1):a;s+=curve(J(g0,n),J(g,n),g.h,fl)}else s+=loop(J(g,a.j),a.rx,a.ry)}
+  }
+  return`<svg class="fig" viewBox="${VB}" role="img" aria-label="${label}">${s}</svg>`;
+}
+function thumbSvg(ex){const f=ex.fig,g=geo(f.poses[f.poses.length-1]);return`<svg class="fig" viewBox="${VB}" aria-hidden="true">${props(f.p)}${drawFig(g)}</svg>`}
+
+/* ---------- 1b. ANIMACIÓN ---------------------------------------------
+   Interpola entre la postura inicial y la final. Las extremidades con un
+   punto de apoyo fijo (manos en la pared, pies en el suelo) se interpolan
+   por su objetivo, para que el apoyo no se deslice; el resto, por ángulos,
+   para conservar la longitud de cada segmento. */
+const lerp=(a,b,k)=>a+(b-a)*k;
+const lerpA=(a,b,k)=>a+((((b-a)%360)+540)%360-180)*k;
+const ease=x=>-(Math.cos(Math.PI*x)-1)/2;
+function anglesOf(g){return{A:g.arms.map(a=>[ang(a.r,a.e),ang(a.e,a.w)]),L:g.legs.map(l=>[ang(l.r,l.k),ang(l.k,l.a),ang(l.a,l.toe)])}}
+function interp(P0,P1,k){
+  const a0=anglesOf(geo(P0)),a1=anglesOf(geo(P1));
+  const P={v:P0.v,h:[lerp(P0.h[0],P1.h[0],k),lerp(P0.h[1],P1.h[1],k)],t:lerpA(P0.t,P1.t,k),n:lerpA(P0.n??P0.t,P1.n??P1.t,k),
+    c:lerp(P0.c||0,P1.c||0,k),sw:lerp(P0.sw??13,P1.sw??13,k),hw:lerp(P0.hw??7,P1.hw??7,k)};
+  const limb=(key,i,ds)=>{const s0=P0[key][i],s1=P1[key][i];
+    if(!Array.isArray(s0)&&!Array.isArray(s1)&&(s0.s??ds)===(s1.s??ds))
+      return{to:[lerp(s0.to[0],s1.to[0],k),lerp(s0.to[1],s1.to[1],k)],s:s0.s??ds,f:lerpA(s0.f??0,s1.f??0,k)};
+    const A0=(key==='A'?a0.A:a0.L)[i],A1=(key==='A'?a1.A:a1.L)[i];return A0.map((v,j)=>lerpA(v,A1[j],k))};
+  P.A=[0,1].map(i=>limb('A',i,1));P.L=[0,1].map(i=>limb('L',i,-1));
+  return P;
+}
+const anim={raf:0};
+function stopAnim(){cancelAnimationFrame(anim.raf);anim.raf=0}
+function startAnim(){
+  stopAnim();const box=document.getElementById('anim');if(!box)return;
+  const ex=EX[box.dataset.ex],P=ex.fig.poses,svg=box.querySelector('svg'),cap=box.querySelector('.phase');
+  const playB=box.querySelector('#animPlay'),slowB=box.querySelector('#animSlow');
+  const tempo=ex.fig.tempo||1300,hold=ex.fig.hold||500,cyc=2*(tempo+hold),bg=props(ex.fig.p);
+  let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,slow=false,acc=0,last=performance.now(),lastK=-1,lastL='';
+  const draw=(k,l)=>{if(k!==lastK){svg.innerHTML=bg+drawFig(geo(interp(P[0],P[1],k)));lastK=k}if(l!==lastL){cap.textContent=l;lastL=l}};
+  const ui=()=>{playB.textContent=playing?'Pausar':'Reproducir';playB.setAttribute('aria-label',(playing?'Pausar':'Reproducir')+' animación');slowB.setAttribute('aria-pressed',slow)};
+  function frame(now){
+    if(playing)acc+=(now-last)*(slow?.5:1);last=now;
+    const ph=acc%cyc;let k,l;
+    if(ph<hold){k=0;l='1 · Inicio'}
+    else if(ph<hold+tempo){k=ease((ph-hold)/tempo);l='Hacia el final'}
+    else if(ph<2*hold+tempo){k=1;l='2 · Final'}
+    else{k=1-ease((ph-2*hold-tempo)/tempo);l='Volviendo al inicio'}
+    draw(Math.round(k*1000)/1000,l);anim.raf=requestAnimationFrame(frame);
+  }
+  playB.addEventListener('click',()=>{playing=!playing;last=performance.now();ui()});
+  slowB.addEventListener('click',()=>{slow=!slow;ui()});
+  ui();draw(0,'1 · Inicio');anim.raf=requestAnimationFrame(frame);
+}
+
+/* Posturas base reutilizables */
+const ST=(x=110,y=83)=>({h:[x,y],t:-90,A:[[104,98],[84,88]],L:[{to:[x+2,165]},{to:[x-4,165]}]});
+const Q={h:[110,122],t:-9.2,n:-9,A:[{to:[159.4,165]},{to:[156,165]}],L:[[90,180,180],[88,180,180]]}; // cuadrupedia
+const SUP=(o)=>Object.assign({h:[110,161],t:180,n:190,A:[[8,0],[10,0]],L:[{to:[165,165]},{to:[161,165]}]},o); // boca arriba
+const FR=(o)=>Object.assign({v:'f',h:[120,83],t:-90,A:[[84,88],[96,92]],L:[{to:[126,165],f:15},{to:[114,165],f:165}]},o); // de frente
+
+/* ---------- 2. BIBLIOTECA DE EJERCICIOS ---------------------------------
+   Reutilizable entre perfiles. lv: 1 muy fácil · 2 fácil · 3 intermedio */
+const LV=['','Muy fácil','Fácil','Intermedio'];
+const EX={
+'marcha':{n:'Marcha en el sitio',en:'March in place',g:'Piernas y sistema cardiovascular',b:'Eleva la temperatura del cuerpo y activa la circulación de forma suave.',lv:1,
+  ini:'De pie, pies separados al ancho de la cadera y brazos relajados.',
+  pasos:['Eleva una rodilla a una altura cómoda.','Bájala con control y eleva la otra.','Balancea el brazo contrario a la pierna que sube.','Mantén un ritmo que te permita hablar.'],
+  fin:'Una rodilla elevada y el brazo contrario adelante; luego alternas.',
+  err:['Encorvar la espalda.','Golpear el suelo con fuerza.','Ir tan rápido que no puedes hablar.'],
+  alt:{t:'Eleva menos las rodillas o apoya una mano en la pared.'},prec:['Si tienes molestias en rodillas o cadera, eleva menos la pierna.'],
+  fig:{tempo:650,hold:150,poses:[ST(),{h:[110,83],t:-90,A:[[110,80],[60,-25]],L:[[15,95,10],{to:[106,165]}]}],ar:['k1']}},
+'circulos-brazos':{n:'Movilidad de hombros',en:'Arm circles',g:'Hombros y parte alta de la espalda',b:'Prepara los hombros para empujar, levantar y alcanzar objetos.',lv:1,
+  ini:'De pie, espalda recta y brazos a los lados.',
+  pasos:['Lleva los brazos hacia adelante y hacia arriba, despacio.','Continúa el círculo hacia atrás y hacia abajo.','Haz círculos amplios, sin forzar.','A la mitad, cambia de dirección.'],
+  fin:'Brazos arriba, junto a las orejas, antes de completar el círculo.',
+  err:['Subir los hombros hacia las orejas.','Arquear la zona lumbar al subir los brazos.','Moverse rápido o con rebotes.'],
+  alt:{t:'Haz círculos pequeños o mueve un brazo a la vez.'},prec:['Si un hombro duele al subir, quédate en el rango sin dolor.'],
+  fig:{tempo:1600,hold:300,poses:[Object.assign(ST(),{A:[[104,98],[80,85]]}),{h:[110,83],t:-90,A:[[-68,-72],[-80,-84]],L:[{to:[112,165]},{to:[106,165]}]}],ar:['w1']}},
+'circulos-cadera':{n:'Movilidad de cadera',en:'Hip circles',g:'Cadera y zona lumbar',b:'Moviliza la cadera y la zona baja de la espalda antes de entrenar.',lv:1,
+  ini:'De pie, pies al ancho de la cadera, rodillas ligeramente flexionadas y manos en la cintura.',
+  pasos:['Desplaza la cadera hacia un lado.','Continúa hacia atrás, hacia el otro lado y hacia adelante.','Dibuja un círculo lento y controlado.','Cambia de dirección.'],
+  fin:'Cadera desplazada hacia un lado mientras el pecho se mantiene estable.',
+  err:['Mover los hombros en lugar de la cadera.','Bloquear las rodillas.','Hacer círculos demasiado grandes.'],
+  alt:{t:'Apoya una mano en la pared o haz círculos más pequeños.'},prec:[],
+  fig:{tempo:1200,hold:200,view:'Vista de frente',poses:[FR({A:[{to:[131,80],s:-1},{to:[109,80],s:1}]}),FR({h:[127,85],t:-96,A:[{to:[138,82],s:-1},{to:[116,82],s:1}]})],ar:[{j:'hip',rx:24,ry:9}]}},
+'tobillos':{n:'Movilidad de tobillos',en:'Ankle circles',g:'Tobillos y pies',b:'Prepara los tobillos para el equilibrio y los ejercicios de piernas.',lv:1,
+  ini:'De pie junto a una pared, con una mano apoyada.',
+  pasos:['Eleva ligeramente un pie del suelo.','Dibuja círculos lentos con la punta del pie.','Haz la mitad de las repeticiones en un sentido y la otra mitad en el otro.','Cambia de pie.'],
+  fin:'Pie elevado, con la punta dibujando un círculo.',
+  err:['Mover toda la pierna en lugar del tobillo.','Soltar el apoyo y perder el equilibrio.'],
+  alt:{t:'Hazlo sentado en una silla.'},prec:[],
+  fig:{tempo:900,hold:200,p:{wall:155},poses:[{h:[110,83],t:-90,A:[{to:[150,58]},[88,90]],L:[{to:[112,165]},{to:[106,165]}]},{h:[110,83],t:-90,A:[{to:[150,58]},[88,90]],L:[[45,100,-20],{to:[106,165]}]}],ar:[{j:'a1',rx:11,ry:11}]}},
+'flexion-pared':{n:'Flexión contra la pared',en:'Wall push-up',g:'Pecho, hombros y brazos',b:'Fortalece el empuje con poca carga. Ideal para aprender la técnica.',lv:1,
+  ini:'De pie frente a una pared, a un paso largo. Manos en la pared a la altura del pecho, un poco más abiertas que los hombros.',
+  pasos:['Mantén el cuerpo recto, de la cabeza a los talones.','Dobla los codos y acerca el pecho a la pared.','Los codos apuntan hacia atrás y un poco hacia afuera.','Empuja la pared hasta estirar los brazos.'],
+  fin:'Pecho cerca de la pared, codos doblados y cuerpo recto.',
+  err:['Sacar la cadera hacia atrás o dejarla caer.','Abrir los codos en línea con los hombros.','Adelantar la cabeza hacia la pared.'],
+  alt:{t:'Acércate más a la pared: cuanto más cerca, más fácil.'},prec:['Si tienes molestias en las muñecas, abre bien los dedos y reduce el recorrido.'],
+  fig:{tempo:1500,hold:400,p:{wall:200},poses:[{h:[125.6,87.8],t:-68.4,A:[{to:[195,41.4]},{to:[193,44]}],L:[{to:[95,165]},{to:[93,165]}]},{h:[141.8,96.4],t:-55.7,A:[{to:[195,41.4]},{to:[193,44]}],L:[{to:[95,165]},{to:[93,165]}]}],ar:['sh']}},
+'flexion-rodillas':{n:'Flexión con rodillas apoyadas',en:'Knee push-up',g:'Pecho, hombros, brazos y abdomen',b:'Desarrolla fuerza de empuje y estabilidad del tronco.',lv:2,
+  ini:'Rodillas sobre una superficie acolchada, manos bajo los hombros y cuerpo recto de las rodillas a la cabeza.',
+  pasos:['Activa el abdomen, como si fueras a toser suavemente.','Dobla los codos y baja el pecho en bloque.','Baja solo hasta donde puedas mantener el cuerpo recto.','Empuja el suelo para volver arriba.'],
+  fin:'Pecho cerca del suelo y cuerpo en línea recta de rodillas a cabeza.',
+  err:['Doblar la cadera (glúteos hacia arriba).','Dejar caer la zona lumbar.','Bajar solo la cabeza.'],
+  alt:{t:'Flexión contra la pared',id:'flexion-pared'},prec:['Usa una toalla o colchoneta bajo las rodillas.'],
+  fig:{tempo:1500,hold:400,p:{mat:[30,195]},poses:[{h:[95.3,141.2],t:-32.9,A:[{to:[137.2,165]},{to:[134.5,165]}],L:[[147.1,195,200],[145,192,198]]},{h:[101.4,156.7],t:-10,A:[{to:[137.2,165]},{to:[134.5,165]}],L:[[170,195,200],[168,192,198]]}],ar:['sh']}},
+'angeles':{n:'Ángeles invertidos',en:'Prone reverse snow angels',g:'Parte alta de la espalda y hombros',b:'Fortalece los músculos de la postura y equilibra el trabajo de empuje.',lv:1,
+  ini:'Boca abajo sobre una colchoneta, frente apoyada en una toalla doblada, brazos junto al cuerpo y palmas hacia el suelo.',
+  pasos:['Despega los brazos unos centímetros del suelo.','Desliza los brazos por los lados, en arco, hasta llevarlos por encima de la cabeza.','Regresa por el mismo camino hasta la cadera.','Mantén el cuello largo y la mirada hacia el suelo.'],
+  fin:'Brazos estirados por encima de la cabeza, ligeramente elevados, formando una "Y".',
+  err:['Levantar la cabeza o arquear el cuello.','Elevar el pecho arqueando la zona lumbar.','Hacerlo rápido.'],
+  alt:{t:'Haz el recorrido solo hasta la altura de los hombros (forma de "T").'},prec:['Si sientes molestia lumbar, coloca una almohada bajo la cadera.'],
+  fig:{view:'Vista desde arriba',p:{top:[4,52,232,88]},poses:[{v:'f',h:[100,95],t:0,A:[[174,178],[186,182]],L:[[177,180,180],[183,180,180]]},{v:'f',h:[100,95],t:0,A:[[25,20],[-25,-20]],L:[[177,180,180],[183,180,180]]}],ar:['w1','w2']}},
+'bird-dog':{n:'Bird dog',en:'Bird dog',g:'Abdomen, espalda baja y glúteos',b:'Mejora la estabilidad del tronco y la coordinación entre brazos y piernas.',lv:1,
+  ini:'En cuatro apoyos: manos bajo los hombros, rodillas bajo la cadera y espalda neutra.',
+  pasos:['Estira un brazo hacia adelante.','Al mismo tiempo, estira la pierna contraria hacia atrás.','Mantén 2 segundos sin girar la cadera.','Vuelve despacio y cambia de lado.'],
+  fin:'Brazo y pierna contraria estirados, en línea con la espalda.',
+  err:['Arquear la zona lumbar al subir la pierna.','Girar la cadera.','Subir la pierna por encima de la altura de la cadera.'],
+  alt:{t:'Estira solo el brazo o solo la pierna.'},prec:['Usa una superficie acolchada para las rodillas.'],
+  fig:{tempo:1300,hold:1200,p:{mat:[10,215]},poses:[Q,Object.assign({},Q,{A:[[-12,-12],{to:[156,165]}],L:[[90,180,180],[182,180,100]]})],ar:['w1','a2']}},
+'plancha':{n:'Plancha abdominal',en:'Forearm plank',g:'Abdomen y tronco',b:'Fortalece el tronco para proteger la espalda en la vida diaria.',lv:2,
+  ini:'Antebrazos en el suelo con los codos bajo los hombros y rodillas apoyadas.',
+  pasos:['Activa el abdomen y los glúteos.','Despega las rodillas y estira las piernas.','Mantén el cuerpo en línea recta.','Respira de forma continua durante todo el tiempo.'],
+  fin:'Cuerpo recto, apoyado en antebrazos y puntas de los pies.',
+  err:['Dejar caer la cadera.','Subir demasiado los glúteos.','Contener la respiración.'],
+  alt:{t:'Plancha con rodillas apoyadas',id:'plancha-rodillas'},prec:['Detente si sientes dolor lumbar.'],
+  fig:{tempo:1300,hold:1800,p:{mat:[20,225]},poses:[{h:[137,152.1],t:-16.4,A:[[90,0],[92,-2]],L:[[163.6,180,180],[161,181,180]]},{h:[135.4,143.9],t:-6.8,A:[[90,0],[92,-2]],L:[[173.2,173.2,70],[171.5,174.5,70]]}],ar:['hip']}},
+'plancha-rodillas':{n:'Plancha con rodillas apoyadas',en:'Kneeling plank',g:'Abdomen y tronco',b:'Versión accesible de la plancha para aprender a estabilizar el tronco.',lv:1,
+  ini:'Boca abajo, apoyado en los antebrazos, con los codos bajo los hombros.',
+  pasos:['Apoya las rodillas y activa el abdomen.','Eleva la cadera hasta formar una línea de rodillas a cabeza.','Mantén la posición respirando.','Baja con control.'],
+  fin:'Línea recta de rodillas a cabeza, apoyado en antebrazos y rodillas.',
+  err:['Elevar demasiado la cadera.','Hundir el pecho entre los hombros.','Contener la respiración.'],
+  alt:{t:'Mantén menos tiempo (5 a 10 segundos) y repite.'},prec:['Usa una colchoneta o una toalla.'],
+  fig:{tempo:1300,hold:1800,p:{mat:[20,225]},poses:[{h:[141.2,161],t:-28.7,A:[[90,0],[92,-2]],L:[[180,180,180],[181,180,180]]},{h:[137,152.1],t:-16.4,A:[[90,0],[92,-2]],L:[[163.6,180,180],[161,181,180]]}],ar:['hip']}},
+'sentadilla':{n:'Sentadilla libre',en:'Bodyweight squat',g:'Piernas y glúteos',b:'Fortalece el gesto de sentarse y levantarse, subir escaleras y cargar objetos.',lv:1,
+  ini:'De pie, con los pies separados aproximadamente al ancho de los hombros y las puntas un poco hacia afuera.',
+  pasos:['Lleva la cadera ligeramente hacia atrás.','Flexiona las rodillas hasta una profundidad cómoda.','Mantén los talones apoyados y las rodillas en dirección a los pies.','Regresa lentamente a la posición inicial.'],
+  fin:'Cadera atrás, rodillas dobladas, talones apoyados y pecho abierto.',
+  err:['Levantar los talones.','Perder el equilibrio.','Realizar movimientos bruscos.','Forzar una profundidad que produzca dolor.','Juntar las rodillas hacia adentro.'],
+  alt:{t:'Sentadilla poco profunda',id:'sentadilla-parcial'},prec:['Puedes extender los brazos al frente para equilibrarte.'],
+  fig:{tempo:1600,hold:400,poses:[{h:[102,83],t:-90,A:[[95,92],[86,89]],L:[{to:[104,165]},{to:[98,165]}]},{h:[82,118],t:-55,n:-62,A:[[-8,-5],[-4,-2]],L:[{to:[104,165]},{to:[98,165]}]}],ar:['hip']}},
+'sentadilla-parcial':{n:'Sentadilla poco profunda',en:'Partial squat',g:'Piernas y glúteos',b:'Fortalece las piernas con un recorrido corto y seguro.',lv:1,
+  ini:'De pie, pies al ancho de los hombros. Si quieres, deja una silla detrás como referencia.',
+  pasos:['Lleva la cadera hacia atrás, como si fueras a sentarte.','Baja solo un tercio del recorrido.','Mantén los talones apoyados.','Sube despacio.'],
+  fin:'Rodillas ligeramente dobladas y cadera un poco atrás.',
+  err:['Bajar más de lo que puedes controlar.','Inclinar demasiado el pecho.','Levantar los talones.'],
+  alt:{t:'Sentarse y levantarse de una silla',id:'silla'},prec:['Ten una silla firme detrás como referencia de seguridad.'],
+  fig:{tempo:1400,hold:400,poses:[{h:[102,83],t:-90,A:[[95,92],[86,89]],L:[{to:[104,165]},{to:[98,165]}]},{h:[90,100],t:-72,n:-78,A:[[-5,-3],[-2,0]],L:[{to:[104,165]},{to:[98,165]}]}],ar:['hip']}},
+'silla':{n:'Sentarse y levantarse de una silla',en:'Sit to stand',g:'Piernas y glúteos',b:'Entrena uno de los movimientos más importantes para la autonomía diaria.',lv:1,
+  ini:'Sentado en el borde de una silla firme y sin ruedas, pies apoyados y separados al ancho de la cadera.',
+  pasos:['Inclina el pecho ligeramente hacia adelante.','Empuja el suelo con los pies y ponte de pie.','Estira la cadera al llegar arriba.','Siéntate despacio, controlando la bajada.'],
+  fin:'De pie frente a la silla, con la cadera estirada.',
+  err:['Dejarse caer al sentarse.','Impulsarse con balanceo.','Juntar las rodillas.'],
+  alt:{t:'Usa las manos sobre los muslos o una silla más alta.'},prec:['Apoya la silla contra la pared para que no se deslice.'],
+  fig:{tempo:1600,hold:500,p:{chair:[42,126]},poses:[{h:[80,118],t:-82,A:[[-8,-5],[-4,-2]],L:[{to:[122,165]},{to:[116,165]}]},{h:[118,83],t:-90,A:[[-5,-3],[-2,0]],L:[{to:[122,165]},{to:[116,165]}]}],ar:['hip']}},
+'zancada':{n:'Zancada hacia atrás',en:'Reverse lunge',g:'Piernas, glúteos y equilibrio',b:'Fortalece cada pierna por separado y mejora el equilibrio.',lv:2,
+  ini:'De pie, pies al ancho de la cadera. Si lo necesitas, apoya una mano en una pared o en una silla.',
+  pasos:['Da un paso largo hacia atrás y apoya la punta del pie.','Baja doblando ambas rodillas, sin tocar el suelo.','La rodilla de adelante queda sobre el pie.','Empuja con la pierna de adelante para volver.'],
+  fin:'Ambas rodillas dobladas, tronco erguido y peso en la pierna de adelante.',
+  err:['Inclinar el tronco hacia adelante.','Dejar que la rodilla de adelante se vaya hacia adentro.','Golpear la rodilla de atrás contra el suelo.'],
+  alt:{t:'Da un paso más corto, baja menos y apóyate en una silla.'},prec:['Si sientes dolor de rodilla, reduce la profundidad.'],
+  fig:{tempo:1500,hold:400,poses:[ST(),{h:[85,118],t:-88,A:[[95,92],[86,89]],L:[{to:[125,165]},{to:[40,152],f:70}]}],ar:['!a2']}},
+'puente':{n:'Puente de glúteos',en:'Glute bridge',g:'Glúteos y parte posterior del muslo',b:'Fortalece la cadera y ayuda a cuidar la zona lumbar.',lv:1,
+  ini:'Boca arriba, rodillas dobladas, pies apoyados al ancho de la cadera y brazos a los lados.',
+  pasos:['Exhala y aprieta los glúteos.','Eleva la cadera hasta formar una línea de hombros a rodillas.','Mantén 1 o 2 segundos arriba.','Baja despacio, apoyando la espalda poco a poco.'],
+  fin:'Cadera elevada, en línea con hombros y rodillas.',
+  err:['Arquear la zona lumbar al subir demasiado.','Apoyar el peso en el cuello.','Abrir o juntar las rodillas.'],
+  alt:{t:'Eleva menos la cadera.'},prec:['Mantén el peso en los hombros, no en el cuello.'],
+  fig:{tempo:1300,hold:900,p:{mat:[20,200]},poses:[SUP(),SUP({h:[98.3,128.9],t:140})],ar:['hip']}},
+'talones':{n:'Elevación de talones',en:'Calf raise',g:'Pantorrillas y tobillos',b:'Fortalece las pantorrillas y mejora la estabilidad del tobillo y el equilibrio.',lv:1,
+  ini:'De pie, pies al ancho de la cadera, cerca de una pared o una silla para apoyarte.',
+  pasos:['Sube los talones y apóyate en la punta de los pies.','Mantén 1 segundo arriba.','Baja despacio hasta apoyar los talones.'],
+  fin:'Sobre la punta de los pies, con el cuerpo erguido.',
+  err:['Inclinarse hacia adelante.','Caer de golpe al bajar.','Abrir los tobillos hacia afuera.'],
+  alt:{t:'Hazlo sentado o apoyándote más con las manos.'},prec:[],
+  fig:{tempo:1000,hold:700,poses:[{h:[110,83],t:-90,A:[[95,92],[86,89]],L:[{to:[110,165]},{to:[106,165]}]},{h:[110,73],t:-90,A:[[95,92],[86,89]],L:[{to:[110,155],f:50},{to:[106,155],f:50}]}],ar:false}},
+'pared-iso':{n:'Sentadilla isométrica en pared',en:'Wall sit',g:'Muslos y glúteos',b:'Fortalece las piernas sin movimiento y con buen control de la postura.',lv:2,
+  ini:'De pie con la espalda apoyada en la pared y los pies un paso adelante.',
+  pasos:['Desliza la espalda por la pared mientras doblas las rodillas.','Detente a una altura cómoda (no es necesario llegar a 90°).','Mantén la posición respirando.','Sube deslizando la espalda.'],
+  fin:'Espalda contra la pared y rodillas dobladas sobre los tobillos.',
+  err:['Rodillas por delante de los pies.','Despegar la espalda de la pared.','Bajar más de lo que toleras sin dolor.'],
+  alt:{t:'Baja menos y mantén menos tiempo.'},prec:['Detente si aparece dolor en la rodilla.'],
+  fig:{tempo:1500,hold:1800,p:{wallL:50},poses:[{h:[62,86],t:-90,A:[[92,92],[90,90]],L:[{to:[84,165]},{to:[80,165]}]},{h:[62,115],t:-90,A:[[92,92],[90,90]],L:[{to:[100,165]},{to:[96,165]}]}],ar:['hip']}},
+'lateral-pierna':{n:'Elevación lateral de pierna',en:'Side-lying leg raise',g:'Glúteo medio y cadera',b:'Fortalece la cadera, clave para el equilibrio al caminar.',lv:1,
+  ini:'Acostado de lado, con la cabeza sobre el brazo de abajo y las piernas estiradas una sobre otra.',
+  pasos:['Eleva la pierna de arriba con la rodilla estirada y la punta del pie hacia adelante.','Sube hasta una altura cómoda, sin girar la cadera.','Baja despacio.','Al terminar, cambia de lado.'],
+  fin:'Pierna de arriba elevada unos 30 o 40 cm.',
+  err:['Girar la punta del pie hacia el techo.','Rodar la cadera hacia atrás.','Subir con impulso.'],
+  alt:{t:'Dobla la rodilla de abajo para tener más estabilidad.'},prec:[],
+  fig:{view:'Vista de frente',p:{mat:[0,225]},poses:[{h:[110,161],t:180,n:210,A:[[-3,2],[180,180]],L:[[-2,-1,0],[0,0,0]]},{h:[110,161],t:180,n:210,A:[[-3,2],[180,180]],L:[[-28,-28,-20],[0,0,0]]}],ar:['a1']}},
+'gato-vaca':{n:'Gato-vaca',en:'Cat-cow',g:'Columna',b:'Moviliza la columna de forma suave y alivia la rigidez.',lv:1,
+  ini:'En cuatro apoyos: manos bajo los hombros y rodillas bajo la cadera.',
+  pasos:['Inhala, deja bajar el abdomen y mira levemente al frente (vaca).','Exhala, redondea la espalda y lleva la mirada al ombligo (gato).','Alterna despacio, siguiendo la respiración.'],
+  fin:'Espalda redondeada hacia el techo y cabeza relajada hacia abajo.',
+  err:['Forzar el arco de la zona lumbar.','Moverse rápido.','Doblar los codos.'],
+  alt:{t:'Hazlo sentado en una silla, con las manos en las rodillas.'},prec:[],
+  fig:{tempo:1800,hold:600,p:{mat:[40,205]},poses:[Object.assign({},Q,{h:[100,122],A:[{to:[149.4,165]},{to:[146,165]}],c:-7,n:-35}),Object.assign({},Q,{h:[100,122],A:[{to:[149.4,165]},{to:[146,165]}],c:13,n:60})],ar:['mid']}},
+'dead-bug':{n:'Dead bug',en:'Dead bug',g:'Abdomen profundo',b:'Enseña a estabilizar el tronco mientras se mueven brazos y piernas.',lv:2,
+  ini:'Boca arriba, brazos hacia el techo y rodillas dobladas a 90° sobre la cadera.',
+  pasos:['Presiona suavemente la zona lumbar contra el suelo.','Estira un brazo hacia atrás y la pierna contraria hacia adelante, cerca del suelo.','Vuelve al centro y cambia de lado.','Exhala al estirar.'],
+  fin:'Un brazo por encima de la cabeza y la pierna contraria estirada, sin tocar el suelo.',
+  err:['Arquear la zona lumbar.','Moverse rápido.','Contener la respiración.'],
+  alt:{t:'Dead bug simplificado',id:'dead-bug-simple'},prec:[],
+  fig:{p:{mat:[0,225]},poses:[SUP({A:[[-90,-90],[-92,-92]],L:[[-90,0,0],[-92,2,0]]}),SUP({A:[[195,195],[-92,-92]],L:[[-90,0,0],[-12,-12,-10]]})],ar:['w1','a2']}},
+'dead-bug-simple':{n:'Dead bug simplificado',en:'Heel taps',g:'Abdomen profundo',b:'Versión más sencilla para aprender a estabilizar la zona lumbar.',lv:1,
+  ini:'Boca arriba, brazos hacia el techo y rodillas dobladas a 90° sobre la cadera.',
+  pasos:['Mantén los brazos hacia el techo y la zona lumbar apoyada.','Baja un pie hasta tocar el suelo con el talón, sin estirar la rodilla.','Vuelve arriba y cambia de pierna.'],
+  fin:'Un talón toca el suelo; la otra pierna sigue arriba.',
+  err:['Despegar la zona lumbar del suelo.','Dejar caer la pierna de golpe.'],
+  alt:{t:'Apoya ambos pies en el suelo y mueve solo los brazos.'},prec:[],
+  fig:{p:{mat:[0,225]},poses:[SUP({A:[[-90,-90],[-92,-92]],L:[[-90,0,0],[-92,2,0]]}),SUP({A:[[-90,-90],[-92,-92]],L:[[-90,0,0],{to:[150,163],f:-30}]})],ar:['a2']}},
+'plancha-lateral-rodillas':{n:'Plancha lateral con rodillas apoyadas',en:'Kneeling side plank',g:'Oblicuos y cadera',b:'Fortalece los costados del tronco y la estabilidad de la cadera.',lv:2,
+  ini:'De lado, apoyado en el antebrazo (codo bajo el hombro) y con las rodillas dobladas hacia atrás.',
+  pasos:['Activa el abdomen.','Eleva la cadera hasta formar una línea de rodillas a cabeza.','Mantén la posición respirando.','Baja con control y cambia de lado.'],
+  fin:'Cadera elevada, apoyado en el antebrazo y las rodillas.',
+  err:['Dejar caer la cadera.','Codo adelantado respecto al hombro.','Hundir el hombro de apoyo.'],
+  alt:{t:'Reduce el tiempo a 5 o 10 segundos y repite.'},prec:['Si sientes molestia en el hombro, detente.'],
+  fig:{tempo:1300,hold:1800,view:'Vista de frente',p:{mat:[10,215]},poses:[{h:[105.9,161],t:-28.1,A:[[-88,-90],[90,0]],L:[[175,200,200],[177,202,202]]},{h:[104.2,151.9],t:-16.8,A:[[-88,-90],[90,0]],L:[[163.2,200,200],[165,202,202]]}],ar:['hip']}},
+'equilibrio':{n:'Equilibrio sobre una pierna',en:'Single-leg balance',g:'Tobillos, cadera y equilibrio',b:'Mejora el equilibrio y ayuda a prevenir caídas.',lv:1,
+  ini:'De pie junto a una pared o una silla, con una mano cerca o apoyada.',
+  pasos:['Pasa el peso a una pierna.','Eleva el otro pie unos centímetros del suelo.','Fija la mirada en un punto.','Cambia de pierna.'],
+  fin:'Sobre una pierna, con la cadera nivelada y el tronco erguido.',
+  err:['Inclinar el tronco hacia un lado.','Bloquear la rodilla de apoyo.','Contener la respiración.'],
+  alt:{t:'Apoya la mano en la pared o toca el suelo con la punta del pie.'},prec:['Ten siempre un apoyo cerca (pared o silla).'],
+  fig:{tempo:1100,hold:1800,p:{wall:150,dash:true},poses:[{h:[110,83],t:-90,A:[{to:[145,70]},[86,89]],L:[{to:[112,165]},{to:[106,165]}]},{h:[110,83],t:-90,A:[{to:[145,70]},[86,89]],L:[[55,110,10],{to:[108,165]}]}],ar:['a1']}},
+'estiramiento-cadera':{n:'Estiramiento de cadera',en:'Half-kneeling hip flexor stretch',g:'Flexores de la cadera',b:'Alivia la rigidez de la cadera por pasar mucho tiempo sentado o pedaleando.',lv:1,
+  ini:'Con una rodilla en el suelo (sobre una toalla) y el otro pie adelante, con la rodilla sobre el tobillo.',
+  pasos:['Mantén el tronco erguido.','Aprieta el glúteo de la pierna de atrás.','Lleva la cadera suavemente hacia adelante.','Siente el estiramiento al frente de la cadera de atrás.'],
+  fin:'Cadera adelantada, tronco erguido y estiramiento suave en la cadera de atrás.',
+  err:['Arquear la zona lumbar.','Rebotar.','Buscar dolor.'],
+  alt:{t:'Rodilla al pecho',id:'rodilla-pecho'},prec:['Pon un cojín bajo la rodilla de apoyo.'],
+  fig:{tempo:1600,hold:1800,p:{mat:[66,106]},poses:[{h:[88,122],t:-90,A:[{to:[94,118]},{to:[90,118]}],L:[{to:[140,165]},[94.1,180,180]]},{h:[100,124],t:-92,A:[{to:[106,120]},{to:[102,120]}],L:[{to:[140,165]},[110.6,180,180]]}],ar:['hip']}},
+'postura-nino':{n:'Postura del niño',en:"Child's pose",g:'Espalda y cadera',b:'Relaja la espalda y ayuda a bajar las pulsaciones.',lv:1,
+  ini:'De rodillas, sentado sobre los talones.',
+  pasos:['Inclina el tronco hacia adelante.','Desliza las manos por el suelo hasta estirar los brazos.','Apoya la frente en el suelo o en un cojín.','Respira lento y profundo.'],
+  fin:'Cadera sobre los talones, brazos estirados y frente apoyada.',
+  err:['Forzar las rodillas si duelen.','Contener la respiración.'],
+  alt:{t:'Separa las rodillas o pon un cojín entre glúteos y talones.'},prec:['Si te duelen las rodillas, usa "Rodilla al pecho" en su lugar.'],
+  fig:{tempo:1800,hold:1800,p:{mat:[30,200]},poses:[{h:[64,140],t:-90,A:[[95,92],[88,90]],L:[[33.7,180,180],[35,180,180]]},{h:[62,148],t:3,n:25,A:[{to:[162,165]},{to:[160,165]}],L:[[22.8,180,180],[24,180,180]]}],ar:['sh']}},
+'escaladores':{n:'Escaladores lentos',en:'Slow mountain climbers',g:'Abdomen, hombros y piernas',b:'Combina fuerza del tronco con un poco de trabajo cardiovascular.',lv:2,
+  ini:'En plancha alta: manos bajo los hombros y cuerpo recto.',
+  pasos:['Lleva una rodilla hacia el pecho, despacio.','Vuelve a la posición de plancha.','Alterna las piernas a un ritmo lento y controlado.'],
+  fin:'Una rodilla cerca del pecho y la cadera a la altura de los hombros.',
+  err:['Subir la cadera.','Ir rápido y perder la técnica.','Hundir los hombros.'],
+  alt:{t:'Apoya las manos en una silla firme o en la pared.'},prec:['Si tienes molestias en las muñecas, usa la versión con silla.'],
+  fig:{tempo:900,hold:250,p:{mat:[20,215]},poses:[{h:[117.3,129],t:-17.5,A:[{to:[165,165]},{to:[162,165]}],L:[{to:[39,154],f:70},[164,161,70]]},{h:[117.3,129],t:-17.5,A:[{to:[165,165]},{to:[162,165]}],L:[{to:[122,158],f:60},[164,161,70]]}],ar:['k1']}},
+'aperturas':{n:'Aperturas laterales sin salto',en:'Step jacks',g:'Cuerpo completo y sistema cardiovascular',b:'Eleva las pulsaciones sin impacto.',lv:1,
+  ini:'De pie, con los pies juntos y los brazos a los lados.',
+  pasos:['Da un paso al lado con un pie.','Al mismo tiempo, sube los brazos por los lados.','Vuelve al centro.','Alterna el lado.'],
+  fin:'Un pie abierto al lado y brazos arriba en "V".',
+  err:['Saltar.','Subir los hombros hacia las orejas.','Ir tan rápido que no puedes hablar.'],
+  alt:{t:'Sube los brazos solo hasta la altura de los hombros.'},prec:[],
+  fig:{tempo:800,hold:250,view:'Vista de frente',poses:[FR(),FR({h:[120,86],A:[[-55,-65],[-125,-115]],L:[{to:[152,165],f:15},{to:[114,165],f:165,s:1}]})],ar:['w1','!a1']}},
+'rotaciones':{n:'Rotaciones suaves de torso',en:'Standing torso rotations',g:'Columna y tronco',b:'Mejora la movilidad para girarte en la vida diaria.',lv:1,
+  ini:'De pie, pies al ancho de la cadera, rodillas ligeramente flexionadas y manos juntas frente al pecho.',
+  pasos:['Gira el tronco hacia un lado, lentamente.','La cadera se mantiene mirando al frente.','Vuelve al centro y gira hacia el otro lado.'],
+  fin:'Pecho girado hacia un lado y cadera al frente.',
+  err:['Girar con impulso.','Mover la cadera y las rodillas.'],
+  alt:{t:'Hazlo sentado en una silla.'},prec:['Gira solo hasta donde no haya dolor.'],
+  fig:{tempo:1400,hold:400,view:'Vista de frente',poses:[FR({A:[{to:[124,58],s:-1},{to:[116,58],s:1}]}),FR({sw:6,n:-80,A:[{to:[138,60],s:-1},{to:[132,58],s:1}]})],ar:[{j:'sh',rx:30,ry:7}]}},
+'caminata':{n:'Caminata a ritmo cómodo',en:'Easy walk',g:'Sistema cardiovascular',b:'Es la base de la actividad diaria y de la recuperación activa.',lv:1,
+  ini:'De pie, mirada al frente y hombros relajados.',
+  pasos:['Camina a un ritmo que te permita conversar.','Apoya primero el talón y luego la punta.','Balancea los brazos de forma natural.'],
+  fin:'Pasos regulares y respiración cómoda.',
+  err:['Ir tan rápido que no puedes hablar.','Caminar mirando al suelo.'],
+  alt:{t:'Camina dentro de casa o por un pasillo.'},prec:[],
+  fig:{tempo:700,hold:120,poses:[ST(),{h:[110,86],t:-88,A:[[115,80],[60,-10]],L:[{to:[140,162],f:-15},{to:[82,158],f:45}]}],ar:['!a1']}},
+'respiracion':{n:'Respiración controlada',en:'Diaphragmatic breathing',g:'Respiración y relajación',b:'Ayuda a recuperarte y a relajar el cuerpo después del ejercicio.',lv:1,
+  ini:'Boca arriba con las rodillas dobladas y una mano sobre el abdomen.',
+  pasos:['Inhala por la nariz durante 3 o 4 segundos y siente cómo sube el abdomen.','Exhala por la boca durante 4 a 6 segundos.','Mantén los hombros relajados.'],
+  fin:'Respiración lenta y tranquila.',
+  err:['Subir los hombros al inhalar.','Forzar la respiración.'],
+  alt:{t:'Hazlo sentado en una silla.'},prec:[],
+  fig:{p:{mat:[20,200]},poses:[SUP({A:[{to:[94,150],s:-1},[8,0]]})]}},
+'gemelos':{n:'Estiramiento de pantorrillas',en:'Wall calf stretch',g:'Pantorrillas',b:'Alivia la tensión de las pantorrillas después de caminar, pedalear o entrenar.',lv:1,
+  ini:'De pie frente a una pared, con las manos apoyadas.',
+  pasos:['Lleva un pie atrás con la pierna estirada.','Mantén el talón de atrás apoyado.','Dobla la rodilla de adelante y acerca la cadera a la pared.','Mantén la posición y cambia de pierna.'],
+  fin:'Pierna de atrás estirada con el talón en el suelo; estiramiento suave en la pantorrilla.',
+  err:['Levantar el talón de atrás.','Rebotar.'],
+  alt:{t:'Da un paso más corto hacia atrás.'},prec:[],
+  fig:{tempo:1500,hold:1800,p:{wall:190},poses:[{h:[130,84],t:-80,A:[{to:[185,45]},{to:[183,48]}],L:[{to:[135,165]},{to:[130,165]}]},{h:[118,92],t:-70,A:[{to:[185,50]},{to:[183,53]}],L:[{to:[150,165]},{to:[80,165]}]}],ar:['!a2']}},
+'rodilla-pecho':{n:'Rodilla al pecho',en:'Knee to chest stretch',g:'Cadera, glúteos y zona lumbar',b:'Estiramiento suave para la cadera y la espalda baja.',lv:1,
+  ini:'Boca arriba, con las rodillas dobladas y los pies apoyados.',
+  pasos:['Lleva una rodilla hacia el pecho.','Sujétala con las manos por detrás del muslo.','Mantén la posición y respira.','Cambia de pierna.'],
+  fin:'Una rodilla cerca del pecho y la otra pierna apoyada.',
+  err:['Tirar con fuerza.','Levantar la cabeza.'],
+  alt:{t:'Sujeta la pierna con una toalla por detrás del muslo.'},prec:[],
+  fig:{tempo:1500,hold:1800,p:{mat:[20,200]},poses:[SUP(),SUP({A:[{to:[86,129],s:1},[10,0]],L:[[-130,10,0],{to:[161,165]}]})],ar:['k1']}}
+};
+
+/* ---------- 3. RUTINAS ---------------------------------------------------
+   Dosis: s = series · r = repeticiones o tiempo · d = descanso (s)
+   hold = segundos para el temporizador · dt = texto de descanso */
+const W=x=>[{e:'marcha',r:'1 minuto',hold:60},{e:'circulos-brazos',r:'10 círculos'},{e:'circulos-cadera',r:'8 por lado'},{e:'tobillos',r:'8 por lado'}].concat(x?[x]:[]);
+const C=x=>[{e:'marcha',r:'1 minuto, cada vez más suave',hold:60},{e:'gemelos',r:'30 s por pierna',hold:30}].concat(x?[x]:[],[{e:'respiracion',r:'1 minuto',hold:60}]);
+const PROFILES={
+joven:{n:'Perfil joven',age:'12 a 22 años',lvl:'Principiante',week:[1,2,0,3,0,4,0],thumb:'bird-dog',
+  intro:'Hasta 4 sesiones por semana, de 25 a 40 minutos. Peso corporal, sin saltos obligatorios.',
+  sessions:[
+  {n:'Tren superior y abdomen',dur:'25–40 min',foco:'Empuje, postura y estabilidad del tronco.',
+   warm:W({e:'flexion-pared',r:'5 suaves'}),
+   main:[{e:'flexion-pared',s:2,r:'10–12 repeticiones',d:45},{e:'flexion-rodillas',s:2,r:'6–8 repeticiones',d:60},{e:'angeles',s:2,r:'10 repeticiones',d:45},{e:'bird-dog',s:2,r:'8 por lado',d:45},{e:'plancha',s:2,r:'15–20 s',hold:20,d:45}],
+   tip:'Si las dos flexiones resultan demasiado en la misma sesión, haz solo las flexiones contra la pared.',
+   cool:C({e:'postura-nino',r:'30 s',hold:30})},
+  {n:'Piernas y equilibrio',dur:'30–40 min',foco:'Fuerza de piernas y glúteos, y control sobre una pierna.',
+   warm:W({e:'sentadilla-parcial',r:'5 suaves'}),
+   main:[{e:'sentadilla',s:2,r:'10–12 repeticiones',d:60},{e:'zancada',s:2,r:'6–8 por pierna',d:60},{e:'puente',s:2,r:'12–15 repeticiones',d:45},{e:'talones',s:2,r:'15 repeticiones',d:45},{e:'pared-iso',s:2,r:'20 s',hold:20,d:60},{e:'lateral-pierna',s:2,r:'10 por lado',d:30},{e:'equilibrio',s:2,r:'20–30 s por pierna',hold:30,d:20}],
+   cool:C({e:'estiramiento-cadera',r:'30 s por lado',hold:30})},
+  {n:'Movilidad, equilibrio y abdomen',dur:'25–35 min',foco:'Moverte mejor, estabilizar el tronco y mejorar el equilibrio.',
+   warm:W({e:'gato-vaca',r:'5 repeticiones'}),
+   main:[{e:'gato-vaca',s:2,r:'10 repeticiones',d:20},{e:'dead-bug',s:2,r:'8 por lado',d:30},{e:'plancha-lateral-rodillas',s:2,r:'15 s por lado',hold:15,d:30},{e:'equilibrio',s:2,r:'30 s por pierna',hold:30,d:20},{e:'estiramiento-cadera',s:2,r:'30 s por lado',hold:30,d:10},{e:'postura-nino',s:2,r:'30 s',hold:30,d:10}],
+   cool:C()},
+  {n:'Cuerpo completo',dur:'30–40 min',foco:'Circuito que combina fuerza y un poco de resistencia.',circuit:'Haz el circuito 1 vez al principio; 2 vueltas cuando te sientas cómodo.',
+   warm:W({e:'sentadilla-parcial',r:'5 suaves'}),
+   main:[{e:'sentadilla',r:'12 repeticiones',d:45,dt:'30–90 s'},{e:'flexion-rodillas',r:'6–8 repeticiones',d:45,dt:'30–90 s'},{e:'angeles',r:'10 repeticiones',d:45,dt:'30–90 s'},{e:'puente',r:'12–15 repeticiones',d:45,dt:'30–90 s'},{e:'escaladores',r:'8 por pierna',d:45,dt:'30–90 s'},{e:'aperturas',r:'45 s',hold:45,d:45,dt:'30–90 s'},{e:'plancha',r:'20 s',hold:20,d:90,dt:'90 s antes de otra vuelta'}],
+   tip:'Descansa entre 30 y 90 segundos entre ejercicios, según lo necesites, y unos 90 segundos entre vueltas. Si las flexiones con rodillas cuestan, hazlas contra la pared.',
+   cool:C({e:'postura-nino',r:'30 s',hold:30})}
+  ]},
+adulto:{n:'Perfil adulto',age:'30 a 55 años',lvl:'Principiante o retomando',week:[1,0,2,0,3,0,4],opt:4,thumb:'silla',
+  intro:'3 sesiones por semana y una cuarta opcional, de 20 a 35 minutos. Bajo impacto y con alternativas más fáciles.',
+  sessions:[
+  {n:'Fuerza funcional',dur:'25–35 min',foco:'Fuerza para los gestos de todos los días: sentarse, levantarse, empujar.',
+   warm:W({e:'sentadilla-parcial',r:'5 suaves'}),
+   main:[{e:'sentadilla-parcial',s:2,r:'8–10 repeticiones',d:60},{e:'flexion-pared',s:2,r:'8–10 repeticiones',d:60},{e:'puente',s:2,r:'10–12 repeticiones',d:60},{e:'talones',s:2,r:'12 repeticiones',d:45},{e:'bird-dog',s:2,r:'6 por lado',d:45},{e:'marcha',s:2,r:'60 s',hold:60,d:45}],
+   cool:C({e:'rodilla-pecho',r:'20–30 s por lado',hold:30})},
+  {n:'Movilidad y equilibrio',dur:'20–30 min',foco:'Articulaciones más libres y mejor equilibrio para prevenir caídas.',
+   warm:W(),
+   main:[{e:'circulos-brazos',s:2,r:'10 círculos',d:20},{e:'rotaciones',s:2,r:'8 por lado',d:20},{e:'gato-vaca',s:2,r:'8 repeticiones',d:20},{e:'equilibrio',s:2,r:'15–20 s por pierna, junto a la pared',hold:20,d:30},{e:'dead-bug-simple',s:2,r:'6 por lado',d:30},{e:'rodilla-pecho',s:2,r:'20 s por lado',hold:20,d:10}],
+   cool:C()},
+  {n:'Cuerpo completo',dur:'25–35 min',foco:'Fuerza de todo el cuerpo con un toque cardiovascular suave.',
+   warm:W({e:'flexion-pared',r:'5 suaves'}),
+   main:[{e:'sentadilla',s:2,r:'10 repeticiones',d:60},{e:'flexion-pared',s:2,r:'10 repeticiones',d:60},{e:'angeles',s:2,r:'8 repeticiones',d:45},{e:'puente',s:2,r:'12 repeticiones',d:60},{e:'lateral-pierna',s:2,r:'8 por lado',d:30},{e:'aperturas',s:2,r:'30–45 s',hold:30,d:45},{e:'plancha-rodillas',s:2,r:'10–15 s',hold:15,d:45}],
+   tip:'Si la sentadilla libre cuesta, cámbiala por la sentadilla poco profunda o por sentarse y levantarse de una silla.',
+   cool:C({e:'rodilla-pecho',r:'20–30 s por lado',hold:30})},
+  {n:'Movimiento suave (opcional)',dur:'20–30 min',foco:'Recuperación activa: moverte sin cansarte.',gentle:true,
+   warm:[],
+   main:[{e:'caminata',r:'10–20 minutos a ritmo cómodo'},{e:'circulos-brazos',r:'10 círculos'},{e:'circulos-cadera',r:'8 por lado'},{e:'marcha',r:'2 minutos suaves',hold:120},{e:'gemelos',r:'30 s por pierna',hold:30},{e:'rodilla-pecho',r:'30 s por lado',hold:30},{e:'respiracion',r:'2–3 minutos',hold:120}],
+   tip:'Este día es recuperación activa, no entrenamiento intenso. Si un día te sientes con poca energía, haz solo la caminata.',
+   cool:[]}
+  ]}
+};
+const DAYS=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+const DAYS_L=['lunes','martes','miércoles','jueves','viernes','sábado','domingo'];
+
+/* ---------- 4. UTILIDADES DE INTERFAZ ---------------------------------- */
+const $=s=>document.querySelector(s);
+const app=$('#app'),pager=$('#pager'),back=$('#back');
+let seenSafety=false;
+try{seenSafety=localStorage.getItem('move-safety')==='1'}catch(e){}
+const CHEV='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const sessionDay=(p,i)=>DAYS_L[p.week.indexOf(i+1)];
+const flat=s=>[...s.warm.map(x=>({...x,sec:'Calentamiento'})),...s.main.map(x=>({...x,sec:s.gentle?'Sesión':'Entrenamiento principal'})),...s.cool.map(x=>({...x,sec:'Vuelta a la calma'}))];
+const doseTxt=it=>(it.s?it.s+' series × ':'')+it.r;
+function itemRow(ex,href,sub){return`<li><a class="item" href="#${href}"><span class="thumb">${thumbSvg(ex)}</span><span><b>${ex.n}</b><span>${sub}</span></span>${CHEV}</a></li>`}
+
+const EFFORT=`<div class="note"><strong>¿Cuánto esfuerzo?</strong>Puedes hablar en frases cortas y, al terminar cada serie, sientes que podrías hacer 2 o 3 repeticiones más. Nunca hasta no poder más.</div>`;
+const WEEKS12=`<div class="note"><strong>¿Estás en tus 2 primeras semanas?</strong>Haz 1 serie de cada ejercicio (2 si te sientes bien). Desde la semana 3, haz las series indicadas. <a href="#guia">Ver progresión</a></div>`;
+const STOP=`<div class="warn"><strong>Detente</strong> si aparece dolor agudo, mareo o malestar importante. No es necesario completar todos los ejercicios si sientes mucha fatiga.</div>`;
+
+/* ---------- 5. PANTALLAS ------------------------------------------------ */
+function pHome(){
+  const hero=EX['caminata'];
+  return`<section class="hero">
+  <p class="brandmark">MOVE · Guía de entrenamiento</p>
+  <h1 tabindex="-1">Tu cuerpo. Tu ritmo.</h1>
+  <p class="lead">Aprende a entrenar desde casa, a tu ritmo, sin equipamiento y sin presiones.</p>
+  <div class="hero-pic"><svg class="fig" viewBox="${VB}" role="img" aria-label="Persona caminando"><circle class="halo" cx="120" cy="76" r="92"/>${props()}${drawFig(geo(hero.fig.poses[1]))}</svg></div>
+  </section>
+  <div class="btns"><a class="btn" href="#${seenSafety?'perfiles':'antes'}">Empezar</a><a class="btn sec" href="#guia">Cómo funciona</a></div>
+  <ul class="facts">
+   <li>${CHECK}<span><strong>Sin registro</strong> y sin datos personales.</span></li>
+   <li>${CHECK}<span><strong>Sin equipamiento:</strong> solo tu cuerpo y un poco de espacio.</span></li>
+   <li>${CHECK}<span><strong>Hasta 4 sesiones</strong> por semana, de 45 minutos como máximo.</span></li>
+  </ul>
+  <p class="small">Cada movimiento cuenta. Esta guía no sustituye la evaluación de un profesional de la salud.</p>`;
+}
+function pAntes(){
+  return`<h1 tabindex="-1">Antes de empezar</h1>
+  <p class="lead">Lee estas preguntas. No necesitas responderlas aquí: son para ti.</p>
+  <div class="card"><h3>¿Alguna de estas situaciones te describe?</h3><ul>
+   <li>Un profesional de salud te dijo que tienes una condición del corazón o presión arterial alta.</li>
+   <li>Sientes dolor en el pecho en reposo, en tu día a día o al hacer actividad física.</li>
+   <li>En el último año perdiste el equilibrio por mareo o perdiste el conocimiento.</li>
+   <li>Tienes una enfermedad crónica diagnosticada o sigues un tratamiento médico u hormonal.</li>
+   <li>Tienes una lesión, dolor en articulaciones o huesos, u osteoporosis diagnosticada.</li>
+   <li>Estás embarazada o tuviste un parto hace poco.</li>
+   <li>Te indicaron hacer actividad física solo con supervisión.</li>
+  </ul></div>
+  <div class="note"><strong>Si respondiste "sí" a alguna</strong>Habla con un profesional de salud antes de empezar, para saber qué adaptar. No significa que no puedas moverte: significa que mereces una recomendación hecha para ti.</div>
+  <div class="note"><strong>Si tienes entre 12 y 17 años</strong>Cuéntale a una persona adulta de confianza que vas a usar esta guía.</div>
+  <h2>Mientras entrenas</h2>
+  <div class="warn"><strong>Detente si aparece:</strong><ul><li>Dolor agudo o punzante.</li><li>Mareo, náuseas o malestar importante.</li><li>Falta de aire que no te deja hablar.</li><li>Dolor en una articulación que aumenta con el movimiento.</li></ul></div>
+  <div class="warn"><strong>Busca atención médica urgente</strong> (ECU 911 en Ecuador o el número de emergencias de tu país) si sientes dolor o presión en el pecho, dificultad repentina para respirar, o hinchazón dolorosa en una sola pierna.</div>
+  <div class="btns"><a class="btn" href="#perfiles" id="okSafety">Entendido, elegir mi perfil</a></div>`;
+}
+function pPerfiles(){
+  const card=(id)=>{const p=PROFILES[id];return`<a class="pcard" href="#${id}"><span class="thumb">${thumbSvg(EX[p.thumb])}</span><span><b>${p.n}</b><span>${p.age} · ${p.lvl}</span><span>${p.intro}</span></span></a>`};
+  return`<h1 tabindex="-1">Elige tu perfil</h1>
+  <p class="lead">Las dos rutinas son para principiantes. Puedes cambiar cuando quieras.</p>
+  ${card('joven')}${card('adulto')}
+  <div class="note"><strong>¿Tu edad no está en estos rangos?</strong>Elige según cómo te sientes: el perfil adulto es más suave y el joven, un poco más exigente. La edad no define tu nivel: tu capacidad, sí.</div>`;
+}
+function pProfile(pid){
+  const p=PROFILES[pid];
+  const week=p.week.map((s,i)=>s?`<a class="day ${p.opt===s?'opt':'on'}" href="#${pid}-s${s}"><b>${DAYS[i]}</b>${p.opt===s?'Opc.':'S'+s}</a>`:`<span class="day"><b>${DAYS[i]}</b>Desc.</span>`).join('');
+  const sess=p.sessions.map((s,i)=>`<a class="scard" href="#${pid}-s${i+1}"><span class="top"><span>Sesión ${i+1} · sugerido ${sessionDay(p,i)}</span><span>${s.dur}</span></span><b>${s.n}</b><span class="muted">${s.foco}</span></a>`).join('');
+  const notes=pid==='joven'?`
+   <h2>Según tu edad</h2>
+   <div class="card"><h3>De 12 a 17 años</h3><ul>
+    <li>Hazlo con conocimiento de una persona adulta de confianza.</li>
+    <li>Lo más importante es aprender la técnica, coordinar y disfrutar.</li>
+    <li>No entrenes hasta no poder más ni agregues peso extra.</li>
+    <li>Esta rutina complementa, no reemplaza, la recomendación de moverte al menos 60 minutos cada día: caminar, jugar, hacer deporte o montar en bicicleta.</li>
+    <li>No necesitas dietas: come variado y bebe agua.</li></ul></div>
+   <div class="card"><h3>De 18 a 22 años</h3><ul>
+    <li>Cuando la técnica sea buena y no haya dolor, puedes progresar hacia 3 series (desde la semana 5).</li>
+    <li>Si usas la bicicleta para desplazarte, eso ya suma actividad cardiovascular a tu semana.</li>
+    <li>Duerme bien: el descanso también es parte del entrenamiento.</li></ul></div>`
+  :`<h2>Para tener en cuenta</h2>
+   <div class="card"><ul>
+    <li>Si un ejercicio cuesta, usa la alternativa más fácil: sigue contando.</li>
+    <li>La fuerza de piernas y el equilibrio ayudan a prevenir caídas.</li>
+    <li>Para cuidar huesos y músculos, la constancia importa más que la intensidad.</li>
+    <li>Complementa con caminatas: la recomendación general para adultos es sumar al menos 150 minutos de actividad moderada a la semana.</li>
+    <li>Si tienes osteoporosis diagnosticada o alguna lesión, consulta qué ejercicios te convienen.</li></ul></div>`;
+  return`<h1 tabindex="-1">${p.n}</h1><p class="lead">${p.age} · ${p.intro}</p>
+  <h2>Tu semana</h2><div class="week" aria-label="Semana sugerida">${week}</div>
+  <p class="small">Los días son orientativos: muévelos según tu agenda, pero deja al menos un día de descanso entre sesiones parecidas. En los días de descanso, muévete de forma ligera.</p>
+  <h2>Sesiones</h2>${sess}${notes}
+  <p class="small"><a href="#perfiles">Cambiar de perfil</a></p>`;
+}
+function pSession(pid,si){
+  const p=PROFILES[pid],s=p.sessions[si],base=`${pid}-s${si+1}`;let idx=0;
+  const block=(title,time,items)=>items.length?`<div class="sec-head"><h2>${title}</h2><span>${time}</span></div><ul class="list">${items.map(it=>itemRow(EX[it.e],`${base}-${idx++}`,doseTxt(it)+(it.d&&it.s?` · descanso ${it.dt||it.d+' s'}`:''))).join('')}</ul>`:'';
+  return`<h1 tabindex="-1">${s.n}</h1>
+  <p class="lead">Sesión ${si+1} · sugerido ${sessionDay(p,si)} · ${s.dur}</p>
+  <p>${s.foco}</p>
+  ${s.gentle?'':EFFORT+WEEKS12}
+  ${block('Calentamiento','5 min',s.warm)}
+  ${s.circuit?`<div class="sec-head"><h2>Circuito</h2><span>1–2 vueltas</span></div><div class="note">${s.circuit}</div>`:''}
+  ${block(s.gentle?'Movimientos':(s.circuit?'Ejercicios del circuito':'Entrenamiento principal'),s.gentle?s.dur:'15–30 min',s.main)}
+  ${s.tip?`<div class="note"><strong>Consejo</strong>${s.tip}</div>`:''}
+  ${block('Vuelta a la calma','5 min',s.cool)}
+  ${STOP}
+  <div class="btns"><a class="btn" href="#${base}-0">Empezar por el primer ejercicio</a></div>`;
+}
+function exBody(ex,it,id){
+  const alt=ex.alt.id?`<a href="#ej-${ex.alt.id}"><strong>${ex.alt.t}</strong></a>`:ex.alt.t;
+  const multi=ex.fig.poses.length>1;
+  const animBox=multi?`<figure class="anim" id="anim" data-ex="${id}"><svg class="fig" viewBox="${VB}" role="img" aria-label="Animación del ejercicio ${ex.n}, de la posición inicial a la final"></svg><figcaption><span class="phase" aria-hidden="true">1 · Inicio</span><span class="actl"><button type="button" class="btn sec small-btn" id="animSlow" aria-pressed="false">Lento</button><button type="button" class="btn small-btn" id="animPlay">Pausar</button></span></figcaption></figure>`:'';
+  const frames=multi
+    ?`${animBox}<p class="keys">Posiciones clave</p><div class="frames">${['1 · Inicio','2 · Final'].map((c,i)=>`<figure class="frame">${frameSvg(ex,i,`${ex.n}: posición ${i?'final':'inicial'}`)}<figcaption>${c}</figcaption></figure>`).join('')}</div>`
+    :`<div class="frames one"><figure class="frame">${frameSvg(ex,0,ex.n+': posición')}<figcaption>Posición</figcaption></figure></div>`;
+  let dose='';
+  if(it){
+    const chips=[it.s?`<span class="chip">${it.s} series</span>`:'',`<span class="chip">${it.r}</span>`,it.dt?`<span class="chip line">Descanso ${it.dt}</span>`:''].join('');
+    const tb=[it.hold?`<button class="btn small-btn" type="button" data-timer="${it.hold}" data-label="${ex.n}">Temporizador ${it.hold>=60?Math.round(it.hold/60)+' min':it.hold+' s'}</button>`:'',it.d?`<button class="btn sec small-btn" type="button" data-timer="${it.d}" data-label="Descanso">Iniciar descanso ${it.d} s</button>`:''].join('');
+    dose=`<div class="chips">${chips}</div>${tb?`<div class="chips">${tb}</div>`:''}`;
+  }
+  return`${dose}${frames}${ex.fig.view?`<p class="view">${ex.fig.view} · la figura clara muestra el inicio</p>`:(multi?'<p class="view">En la posición final, la figura clara muestra el inicio y la flecha, el movimiento.</p>':'')}
+  <dl class="kv"><dt>Trabaja</dt><dd>${ex.g}</dd><dt>Nivel</dt><dd>${LV[ex.lv]}</dd></dl>
+  <h2>Para qué sirve</h2><p>${ex.b}</p>
+  <h2>Posición inicial</h2><p>${ex.ini}</p>
+  <h2>Cómo hacerlo</h2><ol class="steps">${ex.pasos.map(x=>`<li>${x}</li>`).join('')}</ol>
+  <h2>Posición final</h2><p>${ex.fin}</p>
+  <h2>Respiración</h2><p>Exhala en el momento de mayor esfuerzo e inhala al volver. No contengas la respiración.</p>
+  <h2>Errores comunes</h2><ul>${ex.err.map(x=>`<li>${x}</li>`).join('')}</ul>
+  <h2>Versión más fácil</h2><p>${alt}</p>
+  <h2>Precauciones</h2><ul>${ex.prec.map(x=>`<li>${x}</li>`).join('')}<li>Detente si sientes dolor agudo, mareo o malestar importante.</li></ul>`;
+}
+function pExercise(pid,si,i){
+  const s=PROFILES[pid].sessions[si],list=flat(s),it=list[i];if(!it)return null;
+  const ex=EX[it.e],base=`${pid}-s${si+1}`;
+  const prev=i>0?`#${base}-${i-1}`:`#${base}`,next=i<list.length-1?`#${base}-${i+1}`:`#${base}`;
+  pager.innerHTML=`<nav class="pager" aria-label="Navegación entre ejercicios"><div class="pager-in"><a class="btn sec" href="${prev}">${i>0?'Anterior':'Ver sesión'}</a><a class="btn" href="${next}">${i<list.length-1?'Siguiente':'Terminar sesión'}</a></div></nav>`;
+  return`<p class="pos">${it.sec} · ${i+1} de ${list.length} · <a href="#${base}">${s.n}</a></p>
+  <h1 tabindex="-1">${ex.n}</h1><p class="muted">${ex.en}</p>${exBody(ex,it,it.e)}`;
+}
+function pLib(id){
+  const ex=EX[id];if(!ex)return null;
+  return`<p class="pos"><a href="#biblioteca">Biblioteca de ejercicios</a></p><h1 tabindex="-1">${ex.n}</h1><p class="muted">${ex.en}</p>${exBody(ex,undefined,id)}`;
+}
+function pBiblio(){
+  const ids=Object.keys(EX);
+  return`<h1 tabindex="-1">Biblioteca de ejercicios</h1><p class="lead">${ids.length} ejercicios con peso corporal. Toca uno para ver cómo se hace.</p>
+  <ul class="list">${ids.map(id=>itemRow(EX[id],'ej-'+id,EX[id].g)).join('')}</ul>`;
+}
+function pGuia(){
+  return`<h1 tabindex="-1">Cómo funciona</h1>
+  <ol class="steps"><li>Lee <a href="#antes">Antes de empezar</a>.</li><li>Elige tu perfil.</li><li>Elige la sesión del día.</li><li>Sigue el calentamiento, los ejercicios y la vuelta a la calma. Puedes abrir cualquier ejercicio en el orden que quieras.</li><li>Usa el temporizador (arriba a la derecha) para los tiempos y los descansos.</li></ol>
+  <h2>Cada sesión</h2>
+  <table><thead><tr><th>Parte</th><th>Tiempo</th><th>Qué haces</th></tr></thead><tbody>
+  <tr><td>Calentamiento</td><td>5 min</td><td>Marcha y movilidad de hombros, cadera y tobillos.</td></tr>
+  <tr><td>Principal</td><td>15–30 min</td><td>Ejercicios con técnica controlada y descansos suficientes.</td></tr>
+  <tr><td>Vuelta a la calma</td><td>5 min</td><td>Bajar la intensidad, estirar suave y respirar.</td></tr></tbody></table>
+  <p class="small" style="margin-top:8px">Nunca más de 45 minutos por sesión.</p>
+  <h2>Esfuerzo</h2>${EFFORT}
+  <h2>Progresión en 12 semanas</h2>
+  <table><thead><tr><th>Semanas</th><th>Series</th><th>Objetivo</th></tr></thead><tbody>
+  <tr><td>1–2</td><td>1–2</td><td>Adaptación y técnica</td></tr><tr><td>3–4</td><td>2</td><td>Consolidar el hábito</td></tr>
+  <tr><td>5–8</td><td>2–3</td><td>Fortalecimiento progresivo</td></tr><tr><td>9–12</td><td>Hasta 3</td><td>Fuerza y resistencia</td></tr></tbody></table>
+  <div class="note" style="margin-top:12px"><strong>Progresar no es obligatorio</strong>Sube solo cuando puedas hacer los ejercicios con buena técnica, sin dolor y sin fatiga excesiva. Para menores de edad y personas con limitaciones físicas, la progresión se adapta de forma individual.</div>
+  <h2>Hábitos que ayudan</h2>
+  <ul><li>Bebe agua antes, durante y después.</li><li>Descansa y duerme bien: el cuerpo se fortalece mientras se recupera.</li><li>La constancia vale más que la intensidad.</li><li>MOVE no usa el peso corporal como medida de éxito ni promete cambios rápidos.</li></ul>
+  <div class="btns"><a class="btn sec" href="#biblioteca">Ver la biblioteca de ejercicios</a><a class="btn sec" href="#antes">Antes de empezar (seguridad)</a></div>`;
+}
+
+/* ---------- 6. ENRUTADOR (#hash) ---------------------------------------- */
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1))||'inicio';
+  stopAnim();let html=null,up='inicio';pager.innerHTML='';
+  let m;
+  if(h==='inicio')html=pHome();
+  else if(h==='antes')html=pAntes();
+  else if(h==='perfiles')html=pPerfiles();
+  else if(h==='guia')html=pGuia();
+  else if(h==='biblioteca'){html=pBiblio();up='guia'}
+  else if(PROFILES[h]){html=pProfile(h);up='perfiles'}
+  else if((m=h.match(/^(joven|adulto)-s([1-4])(?:-(\d+))?$/))){
+    const si=+m[2]-1;
+    if(m[3]!==undefined){html=pExercise(m[1],si,+m[3]);up=`${m[1]}-s${m[2]}`}
+    else{html=pSession(m[1],si);up=m[1]}
+  }
+  else if(h.startsWith('ej-')){html=pLib(h.slice(3));up='biblioteca'}
+  if(html===null){html=pHome();}
+  app.innerHTML=html;
+  back.href='#'+up;back.style.visibility=h==='inicio'?'hidden':'visible';
+  window.scrollTo(0,0);startAnim();
+  const t=app.querySelector('h1');if(t&&h!=='inicio')t.focus({preventScroll:true});
+  const ok=$('#okSafety');if(ok)ok.addEventListener('click',()=>{seenSafety=true;try{localStorage.setItem('move-safety','1')}catch(e){}});
+}
+window.addEventListener('hashchange',route);
+app.addEventListener('click',e=>{const b=e.target.closest('[data-timer]');if(b)openTimer(+b.dataset.timer,b.dataset.label,true)});
+
+/* ---------- 7. TEMPORIZADOR --------------------------------------------- */
+const sheet=$('#sheet'),disp=$('#tDisp'),go=$('#tGo'),badge=$('#tBadge'),sr=$('#tSr');
+const PRE=[15,20,30,45,60,90];
+const T={mode:'down',total:30,acc:0,start:0,run:false,label:''};
+let actx=null,lastFocus=null;
+const el=()=>T.acc+(T.run?(Date.now()-T.start)/1000:0);
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function beep(){try{if(!actx)return;const t0=actx.currentTime;for(let k=0;k<3;k++){const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;g.gain.setValueAtTime(.0001,t0+k*.35);g.gain.exponentialRampToValueAtTime(.3,t0+k*.35+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+k*.35+.25);o.connect(g).connect(actx.destination);o.start(t0+k*.35);o.stop(t0+k*.35+.3)}}catch(e){}
+  try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}
+function paint(){
+  const e=el();let v;
+  if(T.mode==='down'){v=Math.max(0,Math.ceil(T.total-e-1e-9));if(T.run&&e>=T.total){T.run=false;T.acc=T.total;v=0;beep();sr.textContent='Tiempo terminado.';}}
+  else v=Math.floor(e);
+  disp.textContent=fmt(v);
+  disp.classList.toggle('done',T.mode==='down'&&v===0&&T.acc>0);
+  go.textContent=T.run?'Pausar':(T.acc>0&&!(T.mode==='down'&&v===0)?'Continuar':'Iniciar');
+  badge.textContent=T.run?fmt(v):'';
+  $('#openTimer').setAttribute('aria-label',T.run?`Temporizador en marcha: ${fmt(v)}`:'Abrir temporizador');
+  $('#tLabel').textContent=T.label;
+  $('#tPresets').style.display=T.mode==='down'?'flex':'none';
+  $('#tPresets').innerHTML=PRE.map(p=>`<button type="button" data-p="${p}" aria-pressed="${p===T.total}">${p} s</button>`).join('');
+  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===T.mode));
+}
+function reset(){T.run=false;T.acc=0;sr.textContent='';paint()}
+function start(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume&&actx.resume()}catch(e){}
+  if(T.mode==='down'&&el()>=T.total)T.acc=0;T.start=Date.now();T.run=true;sr.textContent='En marcha.';paint()}
+function pause(){T.acc=el();T.run=false;sr.textContent='En pausa.';paint()}
+function openTimer(sec,label,auto){
+  lastFocus=document.activeElement;
+  if(sec){T.mode='down';T.total=sec;T.label=label||'';reset();}
+  sheet.hidden=false;go.focus();paint();if(auto)start();
+}
+function closeTimer(){sheet.hidden=true;if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+$('#openTimer').addEventListener('click',()=>openTimer());
+$('#tClose').addEventListener('click',closeTimer);
+sheet.addEventListener('click',e=>{if(e.target===sheet)closeTimer()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden)closeTimer()});
+go.addEventListener('click',()=>T.run?pause():start());
+$('#tReset').addEventListener('click',reset);
+$('#tPresets').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){T.total=+b.dataset.p;T.label='';reset()}});
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{T.mode=b.dataset.mode;T.label='';reset()}));
+setInterval(()=>{if(T.run)paint()},250);
+
+route();
+}
+</script>
+</body>
+</html>
